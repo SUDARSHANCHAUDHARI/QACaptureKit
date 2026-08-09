@@ -11,6 +11,15 @@
 
 Captures the screen for QA/bug reports and saves to ~/Desktop/QASnap, copying images to the clipboard so they paste straight into a GH/Linear issue. Uses macOS `screencapture` (the OS handles the selection UI + permissions). Stdlib + pyobjc (AppKit, already installed).
 
+## Installation
+
+Clone the private repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
+
+```bash
+git clone https://github.com/SUDARSHANCHAUDHARI/QACaptureKit.git
+cd QACaptureKit
+```
+
 ## Usage
 
 ```bash
@@ -22,6 +31,10 @@ python3 qacapture.py --selftest  # verify save + clipboard without screenshottin
 ## Requirements
 
 - pyobjc Vision/Quartz — `python3 -m pip install --user pyobjc-framework-Vision pyobjc-framework-Quartz`
+
+## Tools catalog
+
+Part of the private [SudarshanTechLabs Tools Catalog](https://github.com/SUDARSHANCHAUDHARI/ToolsCatalog), which tracks related utilities and portfolio readiness.
 
 ## About
 
