@@ -1,22 +1,34 @@
-# QACaptureKit
+<h1 align="center">QACaptureKit</h1>
 
-Menu-bar QA capture (SwiftBar/xbar plugin). Region/window/full screenshot + screen recording,
-saved to `~/Documents/QASnap/images/` (video → `video/`) and (screenshots) copied to the clipboard so they paste straight
-into a GH/Linear issue. Uses macOS `screencapture`; stdlib + pyobjc (AppKit).
+<p align="center">Captures the screen for QA/bug reports and saves to ~/Desktop/QASnap, copying images to the clipboard so they…</p>
 
-**v1 = capture only.** Annotation (crop/text/arrow) is v2 — it needs a local HTML editor flow.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white" alt="Python 3">
+  <img src="https://img.shields.io/badge/platform-macOS-000000?logo=apple" alt="macOS">
+  <img src="https://img.shields.io/badge/version-1.0-6f42c1" alt="Version 1.0">
+  <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
+</p>
 
-## Install (SwiftBar)
+Captures the screen for QA/bug reports and saves to ~/Desktop/QASnap, copying images to the clipboard so they paste straight into a GH/Linear issue. Uses macOS `screencapture` (the OS handles the selection UI + permissions). Stdlib + pyobjc (AppKit, already installed).
+
+## Usage
+
 ```bash
-ln -sf "$PWD/qacapturekit.py" \
-  "$HOME/SUDARSHAN_CODE/sudarshan_repos/Config/AILaunchers/cockpit/plugins/qacapturekit.py"
+python3 qacapture.py region|full|window|video
+python3 qacapture.py open        # reveal the output folder in Finder
+python3 qacapture.py --selftest  # verify save + clipboard without screenshotting
 ```
-Refresh SwiftBar. Video recording needs Screen Recording permission for SwiftBar
-(System Settings → Privacy & Security → Screen Recording).
 
-## Menu
-- Capture Region / Window / Full Screen → PNG saved + copied to clipboard
-- Record Video → .mov (stop from the menu-bar stop button)
-- Open QASnap Folder
+## Requirements
 
-CLI: `python3 qacapture.py region|full|window|video|open` · `--selftest`
+- pyobjc Vision/Quartz — `python3 -m pip install --user pyobjc-framework-Vision pyobjc-framework-Quartz`
+
+## About
+
+**QACaptureKit** v1.0 — part of the SudarshanTechLabs Tools collection.
+
+Author: Sudarshan Chaudhari · Company: SudarshanTechLabs  
+© 2026 SudarshanTechLabs. All rights reserved.  
+[sunny.sudarshan@gmail.com](mailto:sunny.sudarshan@gmail.com)
+
+Licensed under the [MIT License](LICENSE).
