@@ -20,11 +20,12 @@ _Screenshot coming soon._
 
 ## Installation
 
-Clone the private repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
+Requires [SwiftBar](https://github.com/swiftbar/SwiftBar) (or xbar). Clone the repo, symlink the plugin into your SwiftBar plugins folder, then refresh SwiftBar.
 
 ```bash
 git clone https://github.com/SUDARSHANCHAUDHARI/QACaptureKit.git
-cd QACaptureKit
+# use your SwiftBar plugins folder (set in SwiftBar → Preferences)
+ln -sf "$PWD/QACaptureKit/qacapturekit.py" "$HOME/Library/Application Support/SwiftBar/Plugins/qacapturekit.py"
 ```
 
 ## Usage
@@ -37,7 +38,9 @@ python3 qacapture.py --selftest  # verify save + clipboard without screenshottin
 
 ## Requirements
 
-- pyobjc Vision/Quartz — `python3 -m pip install --user pyobjc-framework-Vision pyobjc-framework-Quartz`
+- [SwiftBar](https://github.com/swiftbar/SwiftBar) or xbar (menu-bar plugin)
+- macOS `screencapture` (built in); Screen Recording permission for video capture
+- pyobjc Cocoa/AppKit ships with macOS Python for the clipboard copy (no extra install)
 
 ## Tools catalog
 
