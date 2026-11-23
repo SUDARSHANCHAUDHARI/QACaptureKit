@@ -2,7 +2,7 @@
 """
 qacapture.py — QACaptureKit capture helper (SudarshanTechLabs)
 
-Captures the screen for QA/bug reports and saves to ~/Desktop/QASnap, copying images
+Captures the screen for QA/bug reports and saves to ~/Documents/QASnap, copying images
 to the clipboard so they paste straight into a GH/Linear issue. Uses macOS `screencapture`
 (the OS handles the selection UI + permissions). Stdlib + pyobjc (AppKit, already installed).
 
@@ -35,8 +35,20 @@ _PNG_1x1 = bytes.fromhex(
 
 
 def notify(title: str, msg: str):
+    # pass text as argv, never spliced into AppleScript source
     subprocess.run(["osascript", "-e",
-                    f'display notification "{msg}" with title "{title}"'], check=False)
+                    "on run argv\ndisplay notification (item 2 of argv) with title (item 1 of argv)\nend run",
+                    title, msg], check=False)
+
+
+def unique_path(directory: Path, stem: str, ext: str) -> Path:
+    # screencapture overwrites; two captures in the same second must not clobber each other
+    path = directory / f"{stem}{ext}"
+    n = 2
+    while path.exists():
+        path = directory / f"{stem}-{n}{ext}"
+        n += 1
+    return path
 
 
 def copy_image(path: Path) -> bool:
@@ -57,7 +69,7 @@ def capture(mode: str) -> int:
     flags = {"region": ["-i"], "full": [], "window": ["-iW"]}
     if mode == "video":
         VID_DIR.mkdir(parents=True, exist_ok=True)
-        path = VID_DIR / f"rec-{ts}.mov"
+        path = unique_path(VID_DIR, f"rec-{ts}", ".mov")
         subprocess.run(["screencapture", "-v", str(path)], check=False)
         if path.exists() and path.stat().st_size > 0:
             notify("QACaptureKit", f"Recording saved: video/{path.name}")
@@ -68,7 +80,7 @@ def capture(mode: str) -> int:
         print(f"unknown mode: {mode}")
         return 2
     IMG_DIR.mkdir(parents=True, exist_ok=True)
-    path = IMG_DIR / f"shot-{ts}.png"
+    path = unique_path(IMG_DIR, f"shot-{ts}", ".png")
     subprocess.run(["screencapture", *flags[mode], str(path)], check=False)
     if not (path.exists() and path.stat().st_size > 0):
         return 1  # user cancelled the selection
