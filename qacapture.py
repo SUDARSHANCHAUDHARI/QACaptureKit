@@ -104,7 +104,7 @@ def main():
     arg = sys.argv[1] if len(sys.argv) > 1 else "region"
     if arg == "--about":
         print("\n  QACaptureKit v1.0\n  Author:  Sudarshan Chaudhari\n  Company: SudarshanTechLabs\n"
-              "  © 2026 SudarshanTechLabs. All rights reserved.\n  sunny.sudarshan@gmail.com\n")
+              "  © 2026 SudarshanTechLabs. MIT License.\n  sunny.sudarshan@gmail.com\n")
         return
     if arg == "--selftest":
         sys.exit(selftest())
